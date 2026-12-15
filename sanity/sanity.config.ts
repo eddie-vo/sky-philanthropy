@@ -5,8 +5,8 @@ import { schemaTypes } from './schemaTypes';
 export default defineConfig({
   name: 'sky-philanthropy',
   title: 'Sky Philanthropy Updates Studio',
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'YOUR_SANITY_PROJECT_ID',
-  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
+  projectId: 'xlyya4le',
+  dataset: 'production',
   plugins: [structureTool()],
   schema: {
     types: schemaTypes,

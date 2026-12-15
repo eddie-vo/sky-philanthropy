@@ -1,5 +1,8 @@
 node_modules
+sanity/node_modules
 dist
+sanity/dist
+sanity/.sanity
 .wrangler
 .DS_Store
 *.local
