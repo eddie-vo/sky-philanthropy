@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Hero } from '../components/Hero';
+import { LatestUpdateSection } from '../components/LatestUpdateSection';
 import { MissionPillars } from '../components/MissionPillars';
 import { FestivalAndPartners } from '../components/FestivalAndPartners';
 import { Leadership } from '../components/Leadership';
@@ -24,6 +25,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <LatestUpdateSection />
       <MissionPillars />
       <FestivalAndPartners />
       <Leadership />
