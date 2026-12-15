@@ -1,19 +1,22 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Heart, ShieldCheck, ExternalLink } from 'lucide-react';
 import { ORG } from '../data/siteData';
 
 const NAV_LINKS = [
-  { label: 'Mission', href: '#mission' },
-  { label: 'Impact', href: '#impact' },
-  { label: 'Leadership', href: '#team' },
-  { label: 'Stories & Proof', href: '#stories' },
-  { label: 'Donate', href: '#donate' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Mission', to: '/#mission' },
+  { label: 'Impact', to: '/#impact' },
+  { label: 'Leadership', to: '/#team' },
+  { label: 'Updates', to: '/updates', isRoute: true },
+  { label: 'Donate', to: '/#donate' },
+  { label: 'Contact', to: '/#contact' },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isUpdatesActive = location.pathname.startsWith('/updates');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -62,8 +65,8 @@ export function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <a
-            href="#"
+          <Link
+            to="/"
             className="flex items-center gap-3 group focus:outline-none py-2"
             aria-label="Sky Philanthropy Home"
           >
@@ -72,47 +75,54 @@ export function Navbar() {
               alt="Sky Philanthropy"
               className="h-14 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3.5 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 rounded-lg hover:bg-slate-100/80 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const active = link.isRoute && isUpdatesActive;
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
+                    active
+                      ? 'bg-navy-900/10 text-navy-950 font-semibold'
+                      : 'text-slate-700 hover:text-navy-900 hover:bg-slate-100/80'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-3">
-            <a
-              href="#contact"
+            <Link
+              to="/#contact"
               className="px-4 py-2.5 text-sm font-semibold text-navy-900 hover:text-navy-700 transition-colors"
             >
               Get Involved
-            </a>
-            <a
-              href="#donate"
+            </Link>
+            <Link
+              to="/#donate"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 shadow-sm hover:shadow transition-all"
             >
               <Heart className="w-4 h-4 text-gold-400 fill-gold-400" />
               <span>Donate Now</span>
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="flex lg:hidden items-center gap-2">
-            <a
-              href="#donate"
+            <Link
+              to="/#donate"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-navy-900 text-white text-xs font-semibold"
             >
               <Heart className="w-3.5 h-3.5 text-gold-400 fill-gold-400" />
               <span>Donate</span>
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -129,14 +139,14 @@ export function Navbar() {
         {mobileOpen && (
           <div className="lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1 shadow-lg">
             {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.to}
+                to={link.to}
                 onClick={() => setMobileOpen(false)}
                 className="block px-4 py-3 rounded-lg text-base font-medium text-slate-800 hover:bg-slate-50 hover:text-navy-900"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <div className="pt-3 mt-3 border-t border-slate-100 flex flex-col gap-2">
               <a

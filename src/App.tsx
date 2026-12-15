@@ -1,30 +1,26 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { MissionPillars } from './components/MissionPillars';
-import { FestivalAndPartners } from './components/FestivalAndPartners';
-import { Leadership } from './components/Leadership';
-import { DonateSection } from './components/DonateSection';
-import { StoriesAndGratitude } from './components/StoriesAndGratitude';
-import { CardToCulture } from './components/CardToCulture';
-import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { UpdatesPage } from './pages/UpdatesPage';
+import { UpdateDetailPage } from './pages/UpdateDetailPage';
 
 export function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-alabaster text-slate-900">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <MissionPillars />
-        <FestivalAndPartners />
-        <Leadership />
-        <DonateSection />
-        <StoriesAndGratitude />
-        <CardToCulture />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <div className="min-h-screen flex flex-col bg-alabaster text-slate-900">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/updates" element={<UpdatesPage />} />
+            <Route path="/updates/:slug" element={<UpdateDetailPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }
 

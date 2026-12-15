@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Play, ExternalLink, FileCheck2, Camera, Youtube, X, ZoomIn } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Play, ExternalLink, FileCheck2, Camera, Youtube, X, ZoomIn, ArrowRight } from 'lucide-react';
 import {
   ORG,
   VIDEO_STORIES,
@@ -29,11 +30,18 @@ export function StoriesAndGratitude() {
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy-950 leading-tight mb-4">
               Verified impact from the field.
             </h2>
-            <p className="text-base text-slate-600 leading-relaxed">
+            <p className="text-base text-slate-600 leading-relaxed mb-4">
               See the official letters of gratitude from Ukrainian hospitals and children’s
               rehabilitation centers, photos from our relief deliveries and festival, and
               community video reports.
             </p>
+            <Link
+              to="/updates"
+              className="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-navy-700 underline decoration-gold-500 underline-offset-4"
+            >
+              <span>Browse All Field Updates &amp; Photo Dispatches</span>
+              <ArrowRight className="w-4 h-4 text-gold-600" />
+            </Link>
           </div>
 
           {/* Interactive Tabs */}

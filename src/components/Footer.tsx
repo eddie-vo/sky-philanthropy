@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Heart, Facebook, Youtube, ShieldCheck } from 'lucide-react';
 import { ORG } from '../data/siteData';
 
@@ -33,34 +34,34 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#mission" className="hover:text-white transition-colors">
+                <Link to="/#mission" className="hover:text-white transition-colors">
                   Mission &amp; Programs
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#impact" className="hover:text-white transition-colors">
+                <Link to="/updates" className="hover:text-white transition-colors font-semibold text-gold-300">
+                  Field Updates &amp; Photos
+                </Link>
+              </li>
+              <li>
+                <Link to="/#impact" className="hover:text-white transition-colors">
                   Boston Ukrainian Festival
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#team" className="hover:text-white transition-colors">
+                <Link to="/#team" className="hover:text-white transition-colors">
                   Leadership &amp; Board
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#stories" className="hover:text-white transition-colors">
-                  Gratitude Letters &amp; Media
-                </a>
-              </li>
-              <li>
-                <a href="#donate" className="hover:text-white transition-colors">
+                <Link to="/#donate" className="hover:text-white transition-colors">
                   Donate
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-white transition-colors">
+                <Link to="/#contact" className="hover:text-white transition-colors">
                   Contact &amp; Volunteer
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
