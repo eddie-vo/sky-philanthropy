@@ -20,11 +20,13 @@ export function LatestUpdateSection() {
     let active = true;
     fetchAllUpdates().then(({ updates }) => {
       if (!active || updates.length === 0) return;
-      // Pick the most recently published update (or featured if newest)
-      const sortedByDate = [...updates].sort(
-        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-      );
-      setLatest(sortedByDate[0]);
+      // Pinned ("featured") posts take priority; otherwise fall back to newest by publishedAt
+      const sorted = [...updates].sort((a, b) => {
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+      });
+      setLatest(sorted[0]);
     });
     return () => {
       active = false;
@@ -39,7 +41,7 @@ export function LatestUpdateSection() {
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-navy-700 mb-2">
               <Newspaper className="w-4 h-4 text-gold-600" />
-              <span>Latest Update</span>
+              <span>{latest.featured ? 'Featured Update' : 'Latest Update'}</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy-950 leading-tight">
               Recent dispatch from our team.
